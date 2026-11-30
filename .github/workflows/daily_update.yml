@@ -3,13 +3,14 @@ name: Daily Sports Data Update
 on:
   schedule:
     - cron: '0 21 * * *' # 매일 한국시간 오전 6시
+    - cron: '0 1 * * *'  # 매일 한국시간 오전 10시 (주말 새벽 경기 반영 보강)
   workflow_dispatch: # 수동 실행 버튼
 
 jobs:
   update-data:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # 쓰기 권한 명시
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,6 +27,7 @@ jobs:
 
       - name: Run Collector Script
         env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: python collector.py
 
