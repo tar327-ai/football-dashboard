@@ -1,7 +1,7 @@
 {
   "metadata": {
     "dataDate": "2026-11-30",
-    "lastUpdated": "2026-11-30 09:53 KST"
+    "lastUpdated": "2026-11-30 10:07 KST"
   },
   "players": [
     {
@@ -9,7 +9,7 @@
       "name": "부카요 사카",
       "team": "아스널",
       "league": "EPL",
-      "pts": 28,
+      "pts": 29,
       "assists": 0,
       "nextMatch": {
         "matchDate": "11/30 01:30 KST",
@@ -26,10 +26,10 @@
       "pts": 33,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "11/29 05:00 KST",
-        "homeTeam": "레알 마드리드",
-        "awayTeam": "Deportivo Alavés",
-        "matchSummary": "레알 마드리드 vs Deportivo Alavés"
+        "matchDate": "12/03 03:00 KST",
+        "homeTeam": "레알 소시에다드",
+        "awayTeam": "레알 마드리드",
+        "matchSummary": "레알 소시에다드 vs 레알 마드리드"
       }
     },
     {
@@ -40,10 +40,10 @@
       "pts": 21,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "11/29 04:45 KST",
-        "homeTeam": "Le Mans",
-        "awayTeam": "릴",
-        "matchSummary": "Le Mans vs 릴"
+        "matchDate": "12/06 01:15 KST",
+        "homeTeam": "릴",
+        "awayTeam": "AJ Auxerre",
+        "matchSummary": "릴 vs AJ Auxerre"
       }
     },
     {
@@ -54,10 +54,10 @@
       "pts": 8,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "11/29 00:00 KST",
-        "homeTeam": "맨체스터 유나이티드",
-        "awayTeam": "Brentford",
-        "matchSummary": "맨체스터 유나이티드 vs Brentford"
+        "matchDate": "12/03 05:15 KST",
+        "homeTeam": "뉴캐슬",
+        "awayTeam": "맨체스터 유나이티드",
+        "matchSummary": "뉴캐슬 vs 맨체스터 유나이티드"
       }
     },
     {
@@ -65,7 +65,7 @@
       "name": "라민 야말",
       "team": "바르셀로나",
       "league": "LaLiga",
-      "pts": 36,
+      "pts": 39,
       "assists": 9,
       "nextMatch": {
         "matchDate": "11/30 00:15 KST",
@@ -79,13 +79,13 @@
       "name": "메이슨 그린우드",
       "team": "마르세유",
       "league": "Ligue 1",
-      "pts": 18,
+      "pts": 21,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "11/29 23:00 KST",
-        "homeTeam": "AJ Auxerre",
-        "awayTeam": "마르세유",
-        "matchSummary": "AJ Auxerre vs 마르세유"
+        "matchDate": "12/07 04:45 KST",
+        "homeTeam": "마르세유",
+        "awayTeam": "니스",
+        "matchSummary": "마르세유 vs 니스"
       }
     },
     {
@@ -93,7 +93,7 @@
       "name": "라얀 셰르키",
       "team": "맨체스터 시티",
       "league": "EPL",
-      "pts": 22,
+      "pts": 23,
       "assists": 2,
       "nextMatch": {
         "matchDate": "11/30 01:30 KST",
@@ -107,13 +107,13 @@
       "name": "알렉스 바에나",
       "team": "아틀레티코 마드리드",
       "league": "LaLiga",
-      "pts": 31,
+      "pts": 34,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "11/29 02:30 KST",
-        "homeTeam": "Elche",
+        "matchDate": "12/03 05:30 KST",
+        "homeTeam": "바르셀로나",
         "awayTeam": "아틀레티코 마드리드",
-        "matchSummary": "Elche vs 아틀레티코 마드리드"
+        "matchSummary": "바르셀로나 vs 아틀레티코 마드리드"
       }
     },
     {
@@ -121,13 +121,13 @@
       "name": "우스만 뎀벨레",
       "team": "PSG",
       "league": "Ligue 1",
-      "pts": 26,
+      "pts": 29,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "11/29 04:45 KST",
-        "homeTeam": "PSG",
-        "awayTeam": "FC Lorient",
-        "matchSummary": "PSG vs FC Lorient"
+        "matchDate": "12/05 04:45 KST",
+        "homeTeam": "Toulouse",
+        "awayTeam": "PSG",
+        "matchSummary": "Toulouse vs PSG"
       }
     }
   ]
