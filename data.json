@@ -1,7 +1,7 @@
 {
   "metadata": {
     "dataDate": "2026-12-03",
-    "lastUpdated": "2026-12-03 01:35 KST"
+    "lastUpdated": "2026-12-03 07:14 KST"
   },
   "players": [
     {
@@ -9,13 +9,13 @@
       "name": "부카요 사카",
       "team": "아스널",
       "league": "EPL",
-      "pts": 29,
+      "pts": 30,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/03 05:15 KST",
-        "homeTeam": "Brentford",
+        "matchDate": "12/07 01:30 KST",
+        "homeTeam": "토트넘",
         "awayTeam": "아스널",
-        "matchSummary": "Brentford vs 아스널"
+        "matchSummary": "토트넘 vs 아스널"
       }
     },
     {
@@ -23,13 +23,13 @@
       "name": "주드 벨링엄",
       "team": "레알 마드리드",
       "league": "LaLiga",
-      "pts": 33,
+      "pts": 36,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/03 03:00 KST",
-        "homeTeam": "레알 소시에다드",
+        "matchDate": "12/07 00:15 KST",
+        "homeTeam": "아틀레틱 빌바오",
         "awayTeam": "레알 마드리드",
-        "matchSummary": "레알 소시에다드 vs 레알 마드리드"
+        "matchSummary": "아틀레틱 빌바오 vs 레알 마드리드"
       }
     },
     {
@@ -54,10 +54,10 @@
       "pts": 8,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/03 05:15 KST",
-        "homeTeam": "뉴캐슬",
-        "awayTeam": "맨체스터 유나이티드",
-        "matchSummary": "뉴캐슬 vs 맨체스터 유나이티드"
+        "matchDate": "12/06 00:00 KST",
+        "homeTeam": "맨체스터 유나이티드",
+        "awayTeam": "Coventry City",
+        "matchSummary": "맨체스터 유나이티드 vs Coventry City"
       }
     },
     {
@@ -65,13 +65,13 @@
       "name": "라민 야말",
       "team": "바르셀로나",
       "league": "LaLiga",
-      "pts": 39,
+      "pts": 42,
       "assists": 9,
       "nextMatch": {
-        "matchDate": "12/03 05:30 KST",
+        "matchDate": "12/06 05:00 KST",
         "homeTeam": "바르셀로나",
-        "awayTeam": "아틀레티코 마드리드",
-        "matchSummary": "바르셀로나 vs 아틀레티코 마드리드"
+        "awayTeam": "셀타 비고",
+        "matchSummary": "바르셀로나 vs 셀타 비고"
       }
     },
     {
@@ -93,13 +93,13 @@
       "name": "라얀 셰르키",
       "team": "맨체스터 시티",
       "league": "EPL",
-      "pts": 23,
+      "pts": 26,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/03 04:30 KST",
-        "homeTeam": "맨체스터 시티",
-        "awayTeam": "Leeds United",
-        "matchSummary": "맨체스터 시티 vs Leeds United"
+        "matchDate": "12/06 05:00 KST",
+        "homeTeam": "Brentford",
+        "awayTeam": "맨체스터 시티",
+        "matchSummary": "Brentford vs 맨체스터 시티"
       }
     },
     {
@@ -110,10 +110,10 @@
       "pts": 34,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/03 05:30 KST",
-        "homeTeam": "바르셀로나",
-        "awayTeam": "아틀레티코 마드리드",
-        "matchSummary": "바르셀로나 vs 아틀레티코 마드리드"
+        "matchDate": "12/07 05:00 KST",
+        "homeTeam": "아틀레티코 마드리드",
+        "awayTeam": "베티스",
+        "matchSummary": "아틀레티코 마드리드 vs 베티스"
       }
     },
     {
