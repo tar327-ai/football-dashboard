@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-04",
-    "lastUpdated": "2026-12-04 19:31 KST"
+    "dataDate": "2026-12-05",
+    "lastUpdated": "2026-12-05 11:46 KST"
   },
   "players": [
     {
@@ -121,13 +121,13 @@
       "name": "우스만 뎀벨레",
       "team": "PSG",
       "league": "Ligue 1",
-      "pts": 29,
+      "pts": 32,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/05 04:45 KST",
-        "homeTeam": "Toulouse",
-        "awayTeam": "PSG",
-        "matchSummary": "Toulouse vs PSG"
+        "matchDate": "12/13 01:15 KST",
+        "homeTeam": "PSG",
+        "awayTeam": "Paris",
+        "matchSummary": "PSG vs Paris"
       }
     }
   ]
