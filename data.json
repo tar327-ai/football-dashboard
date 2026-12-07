@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-06",
-    "lastUpdated": "2026-12-06 17:23 KST"
+    "dataDate": "2026-12-07",
+    "lastUpdated": "2026-12-07 11:17 KST"
   },
   "players": [
     {
@@ -9,13 +9,13 @@
       "name": "부카요 사카",
       "team": "아스널",
       "league": "EPL",
-      "pts": 30,
+      "pts": 31,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/07 01:30 KST",
-        "homeTeam": "토트넘",
-        "awayTeam": "아스널",
-        "matchSummary": "토트넘 vs 아스널"
+        "matchDate": "12/13 23:00 KST",
+        "homeTeam": "아스널",
+        "awayTeam": "AFC Bournemouth",
+        "matchSummary": "아스널 vs AFC Bournemouth"
       }
     },
     {
@@ -23,13 +23,13 @@
       "name": "주드 벨링엄",
       "team": "레알 마드리드",
       "league": "LaLiga",
-      "pts": 36,
+      "pts": 37,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/07 00:15 KST",
-        "homeTeam": "아틀레틱 빌바오",
-        "awayTeam": "레알 마드리드",
-        "matchSummary": "아틀레틱 빌바오 vs 레알 마드리드"
+        "matchDate": "12/14 05:00 KST",
+        "homeTeam": "레알 마드리드",
+        "awayTeam": "오사수나",
+        "matchSummary": "레알 마드리드 vs 오사수나"
       }
     },
     {
@@ -79,13 +79,13 @@
       "name": "메이슨 그린우드",
       "team": "마르세유",
       "league": "Ligue 1",
-      "pts": 21,
+      "pts": 24,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/07 04:45 KST",
-        "homeTeam": "마르세유",
-        "awayTeam": "니스",
-        "matchSummary": "마르세유 vs 니스"
+        "matchDate": "12/14 04:45 KST",
+        "homeTeam": "리옹",
+        "awayTeam": "마르세유",
+        "matchSummary": "리옹 vs 마르세유"
       }
     },
     {
@@ -110,10 +110,10 @@
       "pts": 34,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/07 05:00 KST",
+        "matchDate": "12/13 22:00 KST",
         "homeTeam": "아틀레티코 마드리드",
-        "awayTeam": "베티스",
-        "matchSummary": "아틀레티코 마드리드 vs 베티스"
+        "awayTeam": "발렌시아",
+        "matchSummary": "아틀레티코 마드리드 vs 발렌시아"
       }
     },
     {
