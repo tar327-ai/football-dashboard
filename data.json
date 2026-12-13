@@ -1,7 +1,7 @@
 {
   "metadata": {
     "dataDate": "2026-12-13",
-    "lastUpdated": "2026-12-13 00:13 KST"
+    "lastUpdated": "2026-12-13 17:59 KST"
   },
   "players": [
     {
@@ -65,13 +65,13 @@
       "name": "라민 야말",
       "team": "바르셀로나",
       "league": "LaLiga",
-      "pts": 45,
+      "pts": 48,
       "assists": 9,
       "nextMatch": {
-        "matchDate": "12/13 02:30 KST",
-        "homeTeam": "Málaga",
-        "awayTeam": "바르셀로나",
-        "matchSummary": "Málaga vs 바르셀로나"
+        "matchDate": "12/20 05:00 KST",
+        "homeTeam": "바르셀로나",
+        "awayTeam": "레알 소시에다드",
+        "matchSummary": "바르셀로나 vs 레알 소시에다드"
       }
     },
     {
@@ -93,13 +93,13 @@
       "name": "라얀 셰르키",
       "team": "맨체스터 시티",
       "league": "EPL",
-      "pts": 27,
+      "pts": 28,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/13 02:30 KST",
+        "matchDate": "12/20 00:00 KST",
         "homeTeam": "맨체스터 시티",
-        "awayTeam": "첼시",
-        "matchSummary": "맨체스터 시티 vs 첼시"
+        "awayTeam": "Hull City AFC",
+        "matchSummary": "맨체스터 시티 vs Hull City AFC"
       }
     },
     {
@@ -121,13 +121,13 @@
       "name": "우스만 뎀벨레",
       "team": "PSG",
       "league": "Ligue 1",
-      "pts": 32,
+      "pts": 35,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/13 01:15 KST",
-        "homeTeam": "PSG",
-        "awayTeam": "Paris",
-        "matchSummary": "PSG vs Paris"
+        "matchDate": "01/04 04:45 KST",
+        "homeTeam": "Racing Club de Lens",
+        "awayTeam": "PSG",
+        "matchSummary": "Racing Club de Lens vs PSG"
       }
     }
   ]
