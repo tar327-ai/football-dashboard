@@ -1,7 +1,7 @@
 {
   "metadata": {
     "dataDate": "2026-12-13",
-    "lastUpdated": "2026-12-13 17:59 KST"
+    "lastUpdated": "2026-12-13 22:59 KST"
   },
   "players": [
     {
@@ -107,13 +107,13 @@
       "name": "알렉스 바에나",
       "team": "아틀레티코 마드리드",
       "league": "LaLiga",
-      "pts": 34,
+      "pts": 35,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/13 22:00 KST",
-        "homeTeam": "아틀레티코 마드리드",
-        "awayTeam": "발렌시아",
-        "matchSummary": "아틀레티코 마드리드 vs 발렌시아"
+        "matchDate": "12/21 00:15 KST",
+        "homeTeam": "셀타 비고",
+        "awayTeam": "아틀레티코 마드리드",
+        "matchSummary": "셀타 비고 vs 아틀레티코 마드리드"
       }
     },
     {
