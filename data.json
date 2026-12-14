@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-13",
-    "lastUpdated": "2026-12-13 22:59 KST"
+    "dataDate": "2026-12-14",
+    "lastUpdated": "2026-12-14 18:23 KST"
   },
   "players": [
     {
@@ -9,13 +9,13 @@
       "name": "부카요 사카",
       "team": "아스널",
       "league": "EPL",
-      "pts": 31,
+      "pts": 34,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/13 23:00 KST",
+        "matchDate": "12/21 01:30 KST",
         "homeTeam": "아스널",
-        "awayTeam": "AFC Bournemouth",
-        "matchSummary": "아스널 vs AFC Bournemouth"
+        "awayTeam": "맨체스터 유나이티드",
+        "matchSummary": "아스널 vs 맨체스터 유나이티드"
       }
     },
     {
@@ -23,13 +23,13 @@
       "name": "주드 벨링엄",
       "team": "레알 마드리드",
       "league": "LaLiga",
-      "pts": 37,
+      "pts": 40,
       "assists": 3,
       "nextMatch": {
-        "matchDate": "12/14 05:00 KST",
-        "homeTeam": "레알 마드리드",
-        "awayTeam": "오사수나",
-        "matchSummary": "레알 마드리드 vs 오사수나"
+        "matchDate": "12/21 05:00 KST",
+        "homeTeam": "RC Deportivo La Coruña",
+        "awayTeam": "레알 마드리드",
+        "matchSummary": "RC Deportivo La Coruña vs 레알 마드리드"
       }
     },
     {
@@ -40,10 +40,10 @@
       "pts": 22,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/13 23:00 KST",
-        "homeTeam": "FC Lorient",
-        "awayTeam": "릴",
-        "matchSummary": "FC Lorient vs 릴"
+        "matchDate": "01/04 01:15 KST",
+        "homeTeam": "릴",
+        "awayTeam": "RC Strasbourg Alsace",
+        "matchSummary": "릴 vs RC Strasbourg Alsace"
       }
     },
     {
@@ -54,10 +54,10 @@
       "pts": 11,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/14 04:00 KST",
-        "homeTeam": "Crystal Palace",
+        "matchDate": "12/21 01:30 KST",
+        "homeTeam": "아스널",
         "awayTeam": "맨체스터 유나이티드",
-        "matchSummary": "Crystal Palace vs 맨체스터 유나이티드"
+        "matchSummary": "아스널 vs 맨체스터 유나이티드"
       }
     },
     {
@@ -79,13 +79,13 @@
       "name": "메이슨 그린우드",
       "team": "마르세유",
       "league": "Ligue 1",
-      "pts": 24,
+      "pts": 27,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/14 04:45 KST",
-        "homeTeam": "리옹",
+        "matchDate": "01/03 01:00 KST",
+        "homeTeam": "Stade Brestois 29",
         "awayTeam": "마르세유",
-        "matchSummary": "리옹 vs 마르세유"
+        "matchSummary": "Stade Brestois 29 vs 마르세유"
       }
     },
     {
