@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-19",
-    "lastUpdated": "2026-12-19 14:50 KST"
+    "dataDate": "2026-12-20",
+    "lastUpdated": "2026-12-20 08:44 KST"
   },
   "players": [
     {
@@ -65,13 +65,13 @@
       "name": "라민 야말",
       "team": "바르셀로나",
       "league": "LaLiga",
-      "pts": 48,
+      "pts": 51,
       "assists": 9,
       "nextMatch": {
-        "matchDate": "12/20 05:00 KST",
-        "homeTeam": "바르셀로나",
-        "awayTeam": "레알 소시에다드",
-        "matchSummary": "바르셀로나 vs 레알 소시에다드"
+        "matchDate": "01/03 05:00 KST",
+        "homeTeam": "에스파뇰",
+        "awayTeam": "바르셀로나",
+        "matchSummary": "에스파뇰 vs 바르셀로나"
       }
     },
     {
@@ -93,13 +93,13 @@
       "name": "라얀 셰르키",
       "team": "맨체스터 시티",
       "league": "EPL",
-      "pts": 28,
+      "pts": 31,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/20 00:00 KST",
-        "homeTeam": "맨체스터 시티",
-        "awayTeam": "Hull City AFC",
-        "matchSummary": "맨체스터 시티 vs Hull City AFC"
+        "matchDate": "12/27 05:00 KST",
+        "homeTeam": "뉴캐슬",
+        "awayTeam": "맨체스터 시티",
+        "matchSummary": "뉴캐슬 vs 맨체스터 시티"
       }
     },
     {
