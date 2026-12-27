@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-26",
-    "lastUpdated": "2026-12-26 15:52 KST"
+    "dataDate": "2026-12-27",
+    "lastUpdated": "2026-12-27 09:23 KST"
   },
   "players": [
     {
@@ -93,13 +93,13 @@
       "name": "라얀 셰르키",
       "team": "맨체스터 시티",
       "league": "EPL",
-      "pts": 31,
+      "pts": 34,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/27 05:00 KST",
-        "homeTeam": "뉴캐슬",
+        "matchDate": "12/30 05:15 KST",
+        "homeTeam": "에버튼",
         "awayTeam": "맨체스터 시티",
-        "matchSummary": "뉴캐슬 vs 맨체스터 시티"
+        "matchSummary": "에버튼 vs 맨체스터 시티"
       }
     },
     {
