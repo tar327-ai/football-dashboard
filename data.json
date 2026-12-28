@@ -3,7 +3,10 @@
     "dataDate": "2026-12-28",
     "lastUpdated": "2026-12-28 · 기록 대조",
     "season": 2026,
-    "manual": true
+    "manual": true,
+    "attempt": "2026-12-28 16:35 KST",
+    "pending": 2,
+    "warnings": 2
   },
   "players": [
     {
@@ -14,13 +17,13 @@
       "pts": 38,
       "assists": 0,
       "nextMatch": {
+        "kickoff": "2026-12-31T04:30:00+09:00",
         "matchDate": "12/31 04:30 KST",
         "homeTeam": "풀럼",
         "awayTeam": "아스널",
-        "matchSummary": "풀럼 vs 아스널",
-        "kickoff": "2026-12-31T04:30:00+09:00"
+        "matchSummary": "풀럼 vs 아스널"
       },
-      "status": "reviewed",
+      "status": "stale",
       "reviewed": true,
       "played": 17
     },
@@ -32,15 +35,17 @@
       "pts": 43,
       "assists": 6,
       "nextMatch": {
+        "kickoff": "2027-01-04T00:15:00+09:00",
         "matchDate": "01/04 00:15 KST",
         "homeTeam": "레알 마드리드",
         "awayTeam": "헤타페",
-        "matchSummary": "레알 마드리드 vs 헤타페",
-        "kickoff": "2027-01-04T00:15:00+09:00"
+        "matchSummary": "레알 마드리드 vs 헤타페"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
-      "played": 18
+      "played": 18,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "football-data.org"
     },
     {
       "participant": "햆",
@@ -50,13 +55,13 @@
       "pts": 22,
       "assists": 0,
       "nextMatch": {
+        "kickoff": "2027-01-04T01:15:00+09:00",
         "matchDate": "01/04 01:15 KST",
         "homeTeam": "릴",
         "awayTeam": "스트라스부르",
-        "matchSummary": "릴 vs 스트라스부르",
-        "kickoff": "2027-01-04T01:15:00+09:00"
+        "matchSummary": "릴 vs 스트라스부르"
       },
-      "status": "reviewed",
+      "status": "stale",
       "reviewed": true,
       "played": 14
     },
@@ -68,15 +73,17 @@
       "pts": 14,
       "assists": 5,
       "nextMatch": {
+        "kickoff": "2026-12-31T04:30:00+09:00",
         "matchDate": "12/31 04:30 KST",
         "homeTeam": "맨체스터 유나이티드",
         "awayTeam": "선덜랜드",
-        "matchSummary": "맨체스터 유나이티드 vs 선덜랜드",
-        "kickoff": "2026-12-31T04:30:00+09:00"
+        "matchSummary": "맨체스터 유나이티드 vs 선덜랜드"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
-      "played": 17
+      "played": 17,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "football-data.org"
     },
     {
       "participant": "갮",
@@ -86,15 +93,17 @@
       "pts": 51,
       "assists": 11,
       "nextMatch": {
+        "kickoff": "2027-01-03T05:00:00+09:00",
         "matchDate": "01/03 05:00 KST",
         "homeTeam": "에스파뇰",
         "awayTeam": "바르셀로나",
-        "matchSummary": "에스파뇰 vs 바르셀로나",
-        "kickoff": "2027-01-03T05:00:00+09:00"
+        "matchSummary": "에스파뇰 vs 바르셀로나"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
-      "played": 18
+      "played": 18,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "football-data.org"
     },
     {
       "participant": "갮",
@@ -104,15 +113,17 @@
       "pts": 26,
       "assists": 0,
       "nextMatch": {
+        "kickoff": "2027-01-03T01:00:00+09:00",
         "matchDate": "01/03 01:00 KST",
         "homeTeam": "브레스트",
         "awayTeam": "마르세유",
-        "matchSummary": "브레스트 vs 마르세유",
-        "kickoff": "2027-01-03T01:00:00+09:00"
+        "matchSummary": "브레스트 vs 마르세유"
       },
-      "status": "reviewed",
+      "status": "ok",
       "played": 14,
-      "assistsAtTransfer": 0
+      "assistsAtTransfer": 0,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "transfer-record"
     },
     {
       "participant": "돖",
@@ -122,15 +133,17 @@
       "pts": 34,
       "assists": 2,
       "nextMatch": {
+        "kickoff": "2026-12-30T05:15:00+09:00",
         "matchDate": "12/30 05:15 KST",
         "homeTeam": "에버튼",
         "awayTeam": "맨체스터 시티",
-        "matchSummary": "에버튼 vs 맨체스터 시티",
-        "kickoff": "2026-12-30T05:15:00+09:00"
+        "matchSummary": "에버튼 vs 맨체스터 시티"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
-      "played": 17
+      "played": 17,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "football-data.org"
     },
     {
       "participant": "돖",
@@ -140,15 +153,17 @@
       "pts": 38,
       "assists": 4,
       "nextMatch": {
+        "kickoff": "2027-01-02T22:00:00+09:00",
         "matchDate": "01/02 22:00 KST",
         "homeTeam": "라요 바예카노",
         "awayTeam": "아틀레티코 마드리드",
-        "matchSummary": "라요 바예카노 vs 아틀레티코 마드리드",
-        "kickoff": "2027-01-02T22:00:00+09:00"
+        "matchSummary": "라요 바예카노 vs 아틀레티코 마드리드"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
-      "played": 18
+      "played": 18,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "football-data.org"
     },
     {
       "participant": "돖",
@@ -158,15 +173,17 @@
       "pts": 35,
       "assists": 3,
       "nextMatch": {
+        "kickoff": "2027-01-04T04:45:00+09:00",
         "matchDate": "01/04 04:45 KST",
         "homeTeam": "랑스",
         "awayTeam": "PSG",
-        "matchSummary": "랑스 vs PSG",
-        "kickoff": "2027-01-04T04:45:00+09:00"
+        "matchSummary": "랑스 vs PSG"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
-      "played": 14
+      "played": 14,
+      "checked": "2026-12-28 16:35 KST",
+      "source": "football-data.org"
     }
   ]
 }
