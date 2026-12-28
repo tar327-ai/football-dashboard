@@ -18,6 +18,12 @@ setImmediate(async()=>{
  }
  const actual=Array.from(nodes['#cards'].innerHTML.matchAll(/<strong>(\d+)점/g),m=>+m[1])
  assert.deepEqual(actual,[...totals.values()].sort((a,b)=>b-a))
+ const pick=data.players.find(p=>p.name==='메이슨 그린우드')
+ assert.equal(pick.team,'마르세유')
+ assert.equal(pick.assists,0)
+ pick.assists=8
+ await run('refresh()')
+ assert.equal(run("players.find(p=>p.teamOnly).score"),pick.pts)
  assert.match(nodes['#list'].innerHTML,/타 리그 이적/)
  assert.equal(run('rank([{score:2},{score:2},{score:1}]).map(x=>x.rank).join()'),'1,1,3')
  for(const b of buttons){

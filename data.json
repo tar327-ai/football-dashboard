@@ -99,13 +99,20 @@
     {
       "participant": "갮",
       "name": "메이슨 그린우드",
-      "team": "페네르바흐체",
+      "team": "마르세유",
       "league": "Ligue 1",
-      "pts": 0,
+      "pts": 27,
       "assists": 0,
-      "nextMatch": null,
-      "status": "excluded",
-      "played": 0
+      "nextMatch": {
+        "matchDate": "01/03 01:00 KST",
+        "homeTeam": "브레스트",
+        "awayTeam": "마르세유",
+        "matchSummary": "브레스트 vs 마르세유",
+        "kickoff": "2027-01-03T01:00:00+09:00"
+      },
+      "status": "reviewed",
+      "played": 14,
+      "teamOnly": true
     },
     {
       "participant": "돖",

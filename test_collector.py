@@ -7,7 +7,7 @@ class TestLeague(unittest.TestCase):
         self.now = datetime(2026, 12, 28, tzinfo=KST)
         self.players = [dict(name=n, league=list(LEAGUES)[i%3], played=10,
                              pts=20, assists=7) for i,n in enumerate(ROSTER)]
-        self.players.append(dict(name="메이슨 그린우드", league="Ligue 1", pts=27, assists=3))
+        self.players[-1].update(league="Ligue 1", pts=27, assists=3)
         self.data = dict(metadata=dict(season=2026,lastUpdated="old"), players=self.players)
 
     def feed(self, code, path):
@@ -17,12 +17,18 @@ class TestLeague(unittest.TestCase):
             return dict(scorers=[dict(team=dict(id=t),player=dict(name=n,dateOfBirth=d),
                                       assists=0) for t,n,d in ROSTER.values()])
         return dict(standings=[dict(type="TOTAL",table=[
-            dict(team=dict(id=t),playedGames=11,points=23) for t,n,d in ROSTER.values()])])
+            dict(team=dict(id=t),playedGames=11,points=30 if t==516 else 23) for t,n,d in ROSTER.values()])])
 
     def test_zero_and_transfer(self):
         self.assertFalse(refresh(self.data,self.now,self.feed))
-        self.assertEqual([(p['pts'],p['assists']) for p in self.players],[(23,0)]*8+[(0,0)])
-        self.assertIsNone(self.players[-1]['nextMatch'])
+        self.assertEqual([(p['pts'],p['assists']) for p in self.players],[(23,0)]*8+[(30,0)])
+        self.assertEqual(self.players[-1]["team"],"마르세유")
+        self.assertEqual(self.data["metadata"]["pending"],0)
+
+    def test_marseille_stale(self):
+        self.assertTrue(refresh(self.data,self.now,lambda *args: {}))
+        p=self.players[-1]
+        self.assertEqual((p["pts"],p["assists"],p["status"]),(27,0,"stale"))
 
     def test_partial(self):
         def partial(code,path):

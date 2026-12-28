@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 |돖|셰르키 34+2|바에나 38+4|뎀벨레 35+3|116|
 |햆|사카 38+0|벨링엄 43+6|하랄손 22+0|109|
-|갮|페르난데스 14+5|야말 51+11|그린우드 0+0|81|
+|갮|페르난데스 14+5|야말 51+11|마르세유 27+그린우드 0|108|
 
 [라리가 도움 순위](https://www.laliga.com/leaderboard/todos-los-lideres?stat=total_assists_ranking&stat_competition=laliga-easports) · [브루노 기록](https://www.statmuse.com/fc/ask/assists-bruno-fernandes) · [셰르키 기록](https://www.statmuse.com/fc/ask/rayan-cherki-stats-in-premier-league-this-season)
 
@@ -19,7 +19,7 @@
 - FOOTBALL_DATA_API_KEY로 리그당 순위, 득점·도움, 일정을 각각 조회한다. 선수 기록이 누락되면 APIFOOTBALL_KEY가 있을 때만 소속팀 명단에서 생년월일과 이름을 대조한다.
 - 누락이나 오류 시 해당 선수의 이전 점수를 유지한다. pending은 미확인 인원, attempt는 시도 시각, lastUpdated는 전체 점수가 확인된 마지막 시각이다. 일정은 별도 처리한다.
 - 최초 대조한 도움과 다른 값은 해당 팀의 다음 경기 전까지 보류한다. 경기 수가 증가하면 제공처 기록을 사용한다. 이후에는 하향 정정도 허용한다.
-- 이적 여부는 수동 관리한다. 타 리그 이적 확정 시 collector.py의 ROSTER에서 제외하고 EXCLUDED에 현 소속팀을 등록한다. 조회 실패만으로 이적을 추정하지 않는다. 다음 시즌을 시작할 때는 명단과 기준 기록을 다시 설정한다.
+- 이적 여부는 수동 관리한다. 타 리그 이적 확정 시 collector.py의 ROSTER에 기존 팀 ID를 유지하고 TEAM_ONLY에 기존 팀 이름을 등록한다. 팀 승점과 일정은 계속 갱신하며 선수 도움만 0으로 고정한다. 조회 실패만으로 이적을 추정하지 않는다. 다음 시즌을 시작할 때는 명단과 기준 기록을 다시 설정한다.
 - 배포 페이지는 저장소 원본과 페이지의 data.json 중 더 최근 자료를 사용한다.
 
 검증 명령은 python -m unittest 및 node test_dashboard.cjs 이다. 테스트에는 API 키가 필요 없다.

@@ -20,8 +20,9 @@ ROSTER = {
     "라얀 셰르키": (65, "cherki", "2003-08-17"),
     "알렉스 바에나": (78, "baena", "2001-07-20"),
     "우스만 뎀벨레": (524, "dembele", "1997-05-15"),
+    "메이슨 그린우드": (516, None, None),
 }
-EXCLUDED = {"메이슨 그린우드": "페네르바흐체"}
+TEAM_ONLY = {"메이슨 그린우드": "마르세유"}
 
 TEAM_NAME_KOR = {
     "Real Madrid CF": "레알 마드리드",
@@ -80,7 +81,7 @@ def clean_team_name(raw_name):
 
 
 TEAM_NAME_KOR.update({"Fulham FC": "풀럼", "RC Strasbourg Alsace": "스트라스부르",
-                      "Sunderland AFC": "선덜랜드", "Racing Club de Lens": "랑스"})
+                      "Sunderland AFC": "선덜랜드", "Racing Club de Lens": "랑스", "Stade Brestois 29": "브레스트"})
 
 
 def fetch(code, endpoint):
@@ -165,7 +166,7 @@ def backup(code, team, token, birth):
 def refresh(data, now, get=fetch, fallback=None):
     players = data["players"]
     if (data["metadata"]["season"] != SEASON or len(players) != 9
-            or {p["name"] for p in players} != set(ROSTER) | set(EXCLUDED)):
+            or {p["name"] for p in players} != set(ROSTER)):
         raise ValueError("unexpected season or roster")
     errors = []
     successes = 0
@@ -184,9 +185,8 @@ def refresh(data, now, get=fetch, fallback=None):
             if p["league"] != league:
                 continue
             name = p["name"]
-            if name in EXCLUDED:
-                p.update(team=EXCLUDED[name], pts=0, assists=0, nextMatch=None, status="excluded")
-                continue
+            if name in TEAM_ONLY:
+                p.update(team=TEAM_ONLY[name], assists=0, teamOnly=True)
             team, token, birth = ROSTER[name]
             try:
                 p["nextMatch"] = fixture(matches, team, now)
@@ -199,14 +199,17 @@ def refresh(data, now, get=fetch, fallback=None):
                 played, pts = number(row["playedGames"]), number(row["points"])
                 if played < p["played"]:
                     raise ValueError("older standings")
-                source = "football-data.org"
-                try:
-                    ast = assist(scorers, team, token, birth)
-                except (ValueError, KeyError, TypeError):
-                    if not fallback:
-                        raise
-                    ast = fallback(code, team, token, birth)
-                    source = "API-Football"
+                if name in TEAM_ONLY:
+                    ast, source = 0, "team-only"
+                else:
+                    source = "football-data.org"
+                    try:
+                        ast = assist(scorers, team, token, birth)
+                    except (ValueError, KeyError, TypeError):
+                        if not fallback:
+                            raise
+                        ast = fallback(code, team, token, birth)
+                        source = "API-Football"
                 # Preserve manually checked league figures until another game is played.
                 if p.get("reviewed", False) and played == p["played"] and ast != p["assists"]:
                     raise ValueError("conflict with reviewed assists")
@@ -218,8 +221,8 @@ def refresh(data, now, get=fetch, fallback=None):
                 errors.append(f"{name}: {exc}")
                 p["status"] = "stale"
     meta = data["metadata"]
-    meta.update(attempt=stamp, pending=8-successes, warnings=len(errors))
-    if successes == 8:
+    meta.update(attempt=stamp, pending=len(players)-successes, warnings=len(errors))
+    if successes == len(players):
         meta.update(dataDate=stamp[:10], lastUpdated=stamp, manual=False)
     return errors
 

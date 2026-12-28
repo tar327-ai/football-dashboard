@@ -20,7 +20,7 @@ article strong{font-size:32px}article .line{padding:3px 0}nav{gap:5px}
 .row:last-child{border:0}.row>div:nth-child(3),.row>div:last-child{text-align:left}.row small{display:block}
 .heading{background:#e6edf1;color:#435267;font-size:13px;font-weight:bold}
 .row strong{font-size:20px}.warn{color:#994508;background:#fff1db;border-radius:6px;padding:2px 6px;font-size:12px}
-.out{background:#fafafa;color:#627084}.mobile{display:none}footer{margin-bottom:25px}
+.mobile{display:none}footer{margin-bottom:25px}
 @media(max-width:820px){
 main{padding:22px 14px}#cards{gap:7px}article{padding:10px}article .line{font-size:13px;gap:3px}article .line:first-child{font-size:15px;flex-wrap:wrap}article strong{font-size:24px}
 section{align-items:start;flex-direction:column}.desktop,.heading{display:none}.mobile{display:inline}
@@ -35,7 +35,7 @@ button{padding:9px 11px}header{flex-wrap:wrap}article small{font-size:11px}nav{f
 <div id="cards"></div>
 <section><h2>선수별 순위</h2><nav aria-label="리그 선택"></nav></section>
 <div id="list"></div>
-<footer class="muted">참가자 총점은 세 리그의 합계입니다. 리그 필터는 선수 순위에만 적용됩니다.<br>정규리그만 집계하며 타 리그 이적이 확인된 선수는 0점으로 처리합니다. 경기 시간은 한국 기준입니다.</footer>
+<footer class="muted">참가자 총점은 세 리그의 합계입니다. 리그 필터는 선수 순위에만 적용됩니다.<br>정규리그만 집계하며 타 리그 이적 시 기존 팀 승점은 유지하고 선수 도움만 0으로 처리합니다. 경기 시간은 한국 기준입니다.</footer>
 </main>
 <script>
 const $=s=>document.querySelector(s)
@@ -56,7 +56,7 @@ function normalize(data){
     const key=p.participant+p.league
     if(slots.has(key))throw Error()
     slots.add(key)
-    if(p.status==='excluded'||p.name==='메이슨 그린우드')return {...p,pts:0,assists:0,score:0,status:'excluded',nextMatch:null}
+    if(p.teamOnly)p={...p,assists:0}
     if(![p.pts,p.assists].every(x=>Number.isInteger(x)&&x>=0))throw Error()
     return {...p,score:p.pts+p.assists}
   })
@@ -69,10 +69,10 @@ function render(){
   $('#cards').innerHTML=rank(groups).map(g=>`<article><div class="line"><span>${g.rank}위　${esc(g.name)}</span><strong>${g.score}점</strong></div>${g.picks.map(p=>`<div class="line"><small>${p.league}<span class="desktop"> · ${esc(p.name.split(' ').at(-1))}</span></small><b>${p.score}점</b></div>`).join('')}</article>`).join('')
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===selected))
   const rows=rank(players.filter(p=>selected==='전체 리그'||p.league===selected))
-  $('#list').innerHTML='<div class="row heading"><div>순위</div><div>참가자</div><div>선수 / 소속</div><div>팀 승점</div><div>도움</div><div>합계</div><div>다음 리그 경기</div></div>'+rows.map(p=>{
-    const m=p.nextMatch, out=p.status==='excluded'
-    const next=out?'타 리그 이적 · 집계 제외':m&&Date.parse(m.kickoff)>Date.now()?esc(m.matchDate)+' <small>'+esc(m.matchSummary)+'</small>':'일정 확인 중'
-    return `<div class="row ${out?'out':''}"><div>${p.rank}</div><b>${esc(p.participant)}</b><div><b>${esc(p.name)}</b> ${p.status==='stale'?'<span class="warn">이전 기록 · '+esc(p.checked||'12/28 대조')+'</span>':''}<small>${esc(p.team)} · ${p.league}</small><span class="mobile">승점 ${p.pts} + 도움 ${p.assists}</span></div><div class="desktop">${p.pts}</div><div class="desktop">${p.assists}</div><strong>${p.score}점</strong><div>${next}</div></div>`
+  $('#list').innerHTML='<div class="row heading"><div>순위</div><div>참가자</div><div>선수 / 집계 팀</div><div>팀 승점</div><div>도움</div><div>합계</div><div>다음 리그 경기</div></div>'+rows.map(p=>{
+    const m=p.nextMatch
+    const next=m&&Date.parse(m.kickoff)>Date.now()?esc(m.matchDate)+' <small>'+esc(m.matchSummary)+'</small>':'일정 확인 중'
+    return `<div class="row"><div>${p.rank}</div><b>${esc(p.participant)}</b><div><b>${esc(p.name)}</b> ${p.status==='stale'?'<span class="warn">이전 기록 · '+esc(p.checked||'12/28 대조')+'</span>':''}<small>${esc(p.team)} · ${p.league}${p.teamOnly?' · 타 리그 이적 · 도움 0':''}</small><span class="mobile">승점 ${p.pts} + 도움 ${p.assists}</span></div><div class="desktop">${p.pts}</div><div class="desktop">${p.assists}</div><strong>${p.score}점</strong><div>${next}</div></div>`
   }).join('')
 }
 async function refresh(){
