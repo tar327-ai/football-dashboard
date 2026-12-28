@@ -101,7 +101,7 @@
       "name": "메이슨 그린우드",
       "team": "마르세유",
       "league": "Ligue 1",
-      "pts": 27,
+      "pts": 26,
       "assists": 0,
       "nextMatch": {
         "matchDate": "01/03 01:00 KST",
@@ -112,7 +112,7 @@
       },
       "status": "reviewed",
       "played": 14,
-      "teamOnly": true
+      "assistsAtTransfer": 0
     },
     {
       "participant": "돖",

@@ -23,7 +23,12 @@ setImmediate(async()=>{
  assert.equal(pick.assists,0)
  pick.assists=8
  await run('refresh()')
- assert.equal(run("players.find(p=>p.teamOnly).score"),pick.pts)
+ assert.equal(run("players.find(p=>p.assistsAtTransfer!=null).score"),pick.pts)
+ pick.assistsAtTransfer=3
+ await run('refresh()')
+ assert.equal(run("players.find(p=>p.assistsAtTransfer===3).score"),pick.pts+3)
+ pick.assistsAtTransfer=0
+ await run('refresh()')
  assert.match(nodes['#list'].innerHTML,/타 리그 이적/)
  assert.equal(run('rank([{score:2},{score:2},{score:1}]).map(x=>x.rank).join()'),'1,1,3')
  for(const b of buttons){

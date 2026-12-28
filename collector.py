@@ -22,7 +22,8 @@ ROSTER = {
     "우스만 뎀벨레": (524, "dembele", "1997-05-15"),
     "메이슨 그린우드": (516, None, None),
 }
-TEAM_ONLY = {"메이슨 그린우드": "마르세유"}
+# Original team and verified assists in the selected league before departure.
+TRANSFERS = {"메이슨 그린우드": ("마르세유", 0)}
 
 TEAM_NAME_KOR = {
     "Real Madrid CF": "레알 마드리드",
@@ -100,6 +101,21 @@ def number(value):
     if type(value) is not int or value < 0:
         raise ValueError("missing or invalid count")
     return value
+
+
+def league_points(team, row):
+    pts = number(row["points"])
+    if team == 516 and SEASON == 2026:
+        # LFP, 17 Dec 2026. Some feeds still report the pre-penalty total.
+        wins, draws, losses = (number(row[k]) for k in ("won", "draw", "lost"))
+        if wins + draws + losses != row["playedGames"] or row["playedGames"] < 14:
+            raise ValueError("inconsistent Marseille standings")
+        gross = 3 * wins + draws
+        if pts == gross:
+            return number(gross - 1)
+        if pts != gross - 1:
+            raise ValueError("review Marseille penalty")
+    return pts
 
 
 def only(rows):
@@ -185,8 +201,9 @@ def refresh(data, now, get=fetch, fallback=None):
             if p["league"] != league:
                 continue
             name = p["name"]
-            if name in TEAM_ONLY:
-                p.update(team=TEAM_ONLY[name], assists=0, teamOnly=True)
+            if name in TRANSFERS:
+                club, earned = TRANSFERS[name]
+                p.update(team=club, assists=number(earned), assistsAtTransfer=earned)
             team, token, birth = ROSTER[name]
             try:
                 p["nextMatch"] = fixture(matches, team, now)
@@ -196,11 +213,11 @@ def refresh(data, now, get=fetch, fallback=None):
             try:
                 table = only(s for s in standings if s["type"] == "TOTAL")["table"]
                 row = only(r for r in table if r["team"]["id"] == team)
-                played, pts = number(row["playedGames"]), number(row["points"])
+                played, pts = number(row["playedGames"]), league_points(team, row)
                 if played < p["played"]:
                     raise ValueError("older standings")
-                if name in TEAM_ONLY:
-                    ast, source = 0, "team-only"
+                if name in TRANSFERS:
+                    ast, source = p["assistsAtTransfer"], "transfer-record"
                 else:
                     source = "football-data.org"
                     try:

@@ -35,7 +35,7 @@ button{padding:9px 11px}header{flex-wrap:wrap}article small{font-size:11px}nav{f
 <div id="cards"></div>
 <section><h2>선수별 순위</h2><nav aria-label="리그 선택"></nav></section>
 <div id="list"></div>
-<footer class="muted">참가자 총점은 세 리그의 합계입니다. 리그 필터는 선수 순위에만 적용됩니다.<br>정규리그만 집계하며 타 리그 이적 시 기존 팀 승점은 유지하고 선수 도움만 0으로 처리합니다. 경기 시간은 한국 기준입니다.</footer>
+<footer class="muted">참가자 총점은 세 리그의 합계입니다. 리그 필터는 선수 순위에만 적용됩니다.<br>정규리그만 집계하며 타 리그로 이적해도 기존 팀 승점은 계속 갱신하며, 이번 시즌 이적 전까지 해당 리그에서 기록한 도움은 유지합니다. 마르세유 승점에는 12월 17일 징계 1점 삭감이 반영됐습니다. 경기 시간은 한국 기준입니다.</footer>
 </main>
 <script>
 const $=s=>document.querySelector(s)
@@ -56,7 +56,7 @@ function normalize(data){
     const key=p.participant+p.league
     if(slots.has(key))throw Error()
     slots.add(key)
-    if(p.teamOnly)p={...p,assists:0}
+    if(p.assistsAtTransfer!=null)p={...p,assists:p.assistsAtTransfer}
     if(![p.pts,p.assists].every(x=>Number.isInteger(x)&&x>=0))throw Error()
     return {...p,score:p.pts+p.assists}
   })
@@ -72,7 +72,7 @@ function render(){
   $('#list').innerHTML='<div class="row heading"><div>순위</div><div>참가자</div><div>선수 / 집계 팀</div><div>팀 승점</div><div>도움</div><div>합계</div><div>다음 리그 경기</div></div>'+rows.map(p=>{
     const m=p.nextMatch
     const next=m&&Date.parse(m.kickoff)>Date.now()?esc(m.matchDate)+' <small>'+esc(m.matchSummary)+'</small>':'일정 확인 중'
-    return `<div class="row"><div>${p.rank}</div><b>${esc(p.participant)}</b><div><b>${esc(p.name)}</b> ${p.status==='stale'?'<span class="warn">이전 기록 · '+esc(p.checked||'12/28 대조')+'</span>':''}<small>${esc(p.team)} · ${p.league}${p.teamOnly?' · 타 리그 이적 · 도움 0':''}</small><span class="mobile">승점 ${p.pts} + 도움 ${p.assists}</span></div><div class="desktop">${p.pts}</div><div class="desktop">${p.assists}</div><strong>${p.score}점</strong><div>${next}</div></div>`
+    return `<div class="row"><div>${p.rank}</div><b>${esc(p.participant)}</b><div><b>${esc(p.name)}</b> ${p.status==='stale'?'<span class="warn">이전 기록 · '+esc(p.checked||'12/28 대조')+'</span>':''}<small>${esc(p.team)} · ${p.league}${p.assistsAtTransfer!=null?' · 타 리그 이적 · 누적 도움 '+p.assists:''}</small><span class="mobile">승점 ${p.pts} + 도움 ${p.assists}</span></div><div class="desktop">${p.pts}</div><div class="desktop">${p.assists}</div><strong>${p.score}점</strong><div>${next}</div></div>`
   }).join('')
 }
 async function refresh(){
