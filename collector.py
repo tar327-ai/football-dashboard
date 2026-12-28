@@ -1,127 +1,27 @@
-import os
+"""2026/27 regular league only. Run from the repository root."""
 import json
-import datetime
-import time
+import os
 import unicodedata
-import requests
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.request import Request, urlopen
 
-FD_API_KEY = os.getenv("FOOTBALL_DATA_API_KEY")
-APISPORTS_KEY = os.getenv("APIFOOTBALL_KEY")
-
-FD_HEADERS = {"X-Auth-Token": FD_API_KEY} if FD_API_KEY else {}
-APISPORTS_HEADERS = {"x-apisports-key": APISPORTS_KEY} if APISPORTS_KEY else {}
-
-FD_BASE_URL = "https://api.football-data.org/v4"
-APISPORTS_BASE_URL = "https://v3.football.api-sports.io"
-
-FD_LEAGUE_CODES = ["PL", "PD", "FL1"]
-
-PLAYERS_CONFIG = [
-    # 햆
-    {
-        "participant": "햆",
-        "name": "부카요 사카",
-        "search_names": ["Bukayo Saka", "Saka"],
-        "team_name": "아스널",
-        "fd_team_id": 57,
-        "league_name": "EPL",
-        "as_league_id": 39,
-        "as_player_id": 1460,
-        "as_team_id": 42,
-    },
-    {
-        "participant": "햆",
-        "name": "주드 벨링엄",
-        "search_names": ["Jude Bellingham", "Bellingham"],
-        "team_name": "레알 마드리드",
-        "fd_team_id": 86,
-        "league_name": "LaLiga",
-        "as_league_id": 140,
-        "as_player_id": 138810,
-        "as_team_id": 541,
-    },
-    {
-        "participant": "햆",
-        "name": "하콘 아르드나르 하랄손",
-        "search_names": ["Hakon Arnar Haraldsson", "Haraldsson", "Hakon"],
-        "team_name": "릴",
-        "fd_team_id": 521,
-        "league_name": "Ligue 1",
-        "as_league_id": 61,
-        "as_player_id": 129712,
-        "as_team_id": 79,
-    },
-
-    # 갮
-    {
-        "participant": "갮",
-        "name": "브루노 페르난데스",
-        "search_names": ["Bruno Fernandes", "Fernandes"],
-        "team_name": "맨체스터 유나이티드",
-        "fd_team_id": 66,
-        "league_name": "EPL",
-        "as_league_id": 39,
-        "as_player_id": 1485,
-        "as_team_id": 33,
-    },
-    {
-        "participant": "갮",
-        "name": "라민 야말",
-        "search_names": ["Lamine Yamal", "Yamal"],
-        "team_name": "바르셀로나",
-        "fd_team_id": 81,
-        "league_name": "LaLiga",
-        "as_league_id": 140,
-        "as_player_id": 382848,
-        "as_team_id": 529,
-    },
-    {
-        "participant": "갮",
-        "name": "메이슨 그린우드",
-        "search_names": ["Mason Greenwood", "Greenwood"],
-        "team_name": "마르세유",
-        "fd_team_id": 516,
-        "league_name": "Ligue 1",
-        "as_league_id": 61,
-        "as_player_id": 152982,
-        "as_team_id": 81,
-    },
-
-    # 돖
-    {
-        "participant": "돖",
-        "name": "라얀 셰르키",
-        "search_names": ["Rayan Cherki", "Cherki"],
-        "team_name": "맨체스터 시티",
-        "fd_team_id": 65,
-        "league_name": "EPL",
-        "as_league_id": 39,
-        "as_player_id": 158079,
-        "as_team_id": 50,
-    },
-    {
-        "participant": "돖",
-        "name": "알렉스 바에나",
-        "search_names": ["Alex Baena", "Baena"],
-        "team_name": "아틀레티코 마드리드",
-        "fd_team_id": 78,
-        "league_name": "LaLiga",
-        "as_league_id": 140,
-        "as_player_id": 128911,
-        "as_team_id": 530,
-    },
-    {
-        "participant": "돖",
-        "name": "우스만 뎀벨레",
-        "search_names": ["Ousmane Dembele", "Dembele"],
-        "team_name": "PSG",
-        "fd_team_id": 524,
-        "league_name": "Ligue 1",
-        "as_league_id": 61,
-        "as_player_id": 2164,
-        "as_team_id": 85,
-    },
-]
+KST = timezone(timedelta(hours=9))
+DATA = Path("data.json")
+SEASON = 2026
+LEAGUES = {"EPL": "PL", "LaLiga": "PD", "Ligue 1": "FL1"}
+# Team ID, unique name component in squad, date of birth
+ROSTER = {
+    "부카요 사카": (57, "saka", "2001-09-05"),
+    "주드 벨링엄": (86, "bellingham", "2003-06-29"),
+    "하콘 아르드나르 하랄손": (521, "haraldsson", "2003-04-10"),
+    "브루노 페르난데스": (66, "fernandes", "1994-09-08"),
+    "라민 야말": (81, "yamal", "2007-07-13"),
+    "라얀 셰르키": (65, "cherki", "2003-08-17"),
+    "알렉스 바에나": (78, "baena", "2001-07-20"),
+    "우스만 뎀벨레": (524, "dembele", "1997-05-15"),
+}
+EXCLUDED = {"메이슨 그린우드": "페네르바흐체"}
 
 TEAM_NAME_KOR = {
     "Real Madrid CF": "레알 마드리드",
@@ -179,224 +79,158 @@ def clean_team_name(raw_name):
     return raw_name.replace(" FC", "").replace(" CF", "").replace(" de Fútbol", "").strip()
 
 
-def get_current_season():
-    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
-    return now.year if now.month >= 7 else now.year - 1
+TEAM_NAME_KOR.update({"Fulham FC": "풀럼", "RC Strasbourg Alsace": "스트라스부르",
+                      "Sunderland AFC": "선덜랜드", "Racing Club de Lens": "랑스"})
 
 
-def load_existing_players():
-    if os.path.exists("data.json"):
-        try:
-            with open("data.json", "r", encoding="utf-8") as f:
-                data = json.load(f)
-                return {p["name"]: p for p in data.get("players", [])}
-        except Exception:
-            return {}
-    return {}
+def fetch(code, endpoint):
+    url = f"https://api.football-data.org/v4/competitions/{code}/{endpoint}"
+    req = Request(url, headers={"X-Auth-Token": os.environ["FOOTBALL_DATA_API_KEY"]})
+    with urlopen(req, timeout=20) as response:
+        data = json.load(response)
+    if data["competition"]["code"] != code:
+        raise ValueError("wrong competition")
+    if not endpoint.startswith("matches") and not data["season"]["startDate"].startswith(f"{SEASON}-"):
+        raise ValueError("wrong season")
+    return data
 
 
-def fetch_fd_standings(league_code):
-    url = f"{FD_BASE_URL}/competitions/{league_code}/standings"
-    team_pts = {}
-    try:
-        res = requests.get(url, headers=FD_HEADERS, timeout=15)
-        if res.status_code == 200:
-            data = res.json()
-            standings = data.get("standings", [])[0].get("table", [])
-            for row in standings:
-                team_pts[row["team"]["id"]] = row["points"]
-        else:
-            print(f"[FD Standings {league_code}] HTTP {res.status_code}")
-    except Exception as e:
-        print(f"[FD Standings {league_code}] 오류:", e)
-    return team_pts
+def number(value):
+    if type(value) is not int or value < 0:
+        raise ValueError("missing or invalid count")
+    return value
 
 
-def fetch_fd_upcoming_matches(league_code):
-    url = f"{FD_BASE_URL}/competitions/{league_code}/matches"
-    params = {"status": "SCHEDULED,TIMED"}
-    matches_by_team = {}
-    kst = datetime.timezone(datetime.timedelta(hours=9))
-    try:
-        res = requests.get(url, headers=FD_HEADERS, params=params, timeout=15)
-        if res.status_code == 200:
-            data = res.json()
-            matches = sorted(data.get("matches", []), key=lambda x: x.get("utcDate", ""))
-            for m in matches:
-                utc_date = m.get("utcDate")
-                if utc_date:
-                    dt = datetime.datetime.fromisoformat(utc_date.replace("Z", "+00:00"))
-                    match_time_str = dt.astimezone(kst).strftime("%m/%d %H:%M KST")
-                else:
-                    match_time_str = "일정 미정"
-
-                home_id = m["homeTeam"]["id"]
-                away_id = m["awayTeam"]["id"]
-                home_name = clean_team_name(m["homeTeam"]["name"])
-                away_name = clean_team_name(m["awayTeam"]["name"])
-
-                match_info = {
-                    "matchDate": match_time_str,
-                    "homeTeam": home_name,
-                    "awayTeam": away_name,
-                    "matchSummary": f"{home_name} vs {away_name}",
-                }
-
-                if home_id not in matches_by_team:
-                    matches_by_team[home_id] = match_info
-                if away_id not in matches_by_team:
-                    matches_by_team[away_id] = match_info
-        else:
-            print(f"[FD Matches {league_code}] HTTP {res.status_code}")
-    except Exception as e:
-        print(f"[FD Matches {league_code}] 오류:", e)
-    return matches_by_team
+def only(rows):
+    item, = rows
+    return item
 
 
-def extract_league_assists_from_entry(entry, league_id):
-    stats_list = entry.get("statistics", [])
-    total = 0
-    found = False
-    for st in stats_list:
-        if st.get("league", {}).get("id") == league_id:
-            ast = st.get("goals", {}).get("assists")
-            total += ast if ast is not None else 0
-            found = True
-    return found, total
+def assist(rows, team, token, birth):
+    def matches(row):
+        person = row["player"]
+        name = normalize_text(person.get("name")).replace("-", " ").split()
+        return (row["team"]["id"] == team and token in name
+                and person.get("dateOfBirth") in (None, birth))
+    return number(only(r for r in rows if matches(r))["assists"])
 
 
-def fetch_assists_by_player_id(player_id, league_id, season):
-    url = f"{APISPORTS_BASE_URL}/players"
-    params = {"id": player_id, "league": league_id, "season": season}
-    try:
-        res = requests.get(url, headers=APISPORTS_HEADERS, params=params, timeout=15)
-        if res.status_code == 200:
-            data = res.json()
-            resp = data.get("response", [])
-            if resp:
-                return extract_league_assists_from_entry(resp[0], league_id)
-    except Exception as e:
-        print(f"[AS Player ID {player_id}] 오류:", e)
-    return False, 0
+def fixture(matches, team, now):
+    upcoming = []
+    for m in matches:
+        home, away = m["homeTeam"], m["awayTeam"]
+        if team not in (home["id"], away["id"]) or m["status"] not in ("TIMED", "SCHEDULED"):
+            continue
+        if not m["season"]["startDate"].startswith(f"{SEASON}-"):
+            continue
+        dt = datetime.fromisoformat(m["utcDate"].replace("Z", "+00:00")).astimezone(KST)
+        if dt > now:
+            upcoming.append((dt, clean_team_name(home["name"]), clean_team_name(away["name"])))
+    if upcoming:
+        dt, h, a = min(upcoming)
+        return dict(kickoff=dt.isoformat(), matchDate=dt.strftime("%m/%d %H:%M KST"),
+                    homeTeam=h, awayTeam=a, matchSummary=f"{h} vs {a}")
 
 
-def fetch_assists_by_team_name(team_id, league_id, season, search_names):
-    norm_targets = [normalize_text(n) for n in search_names if n]
-    page = 1
-    while page <= 3:
-        url = f"{APISPORTS_BASE_URL}/players"
-        params = {"team": team_id, "league": league_id, "season": season, "page": page}
-        try:
-            res = requests.get(url, headers=APISPORTS_HEADERS, params=params, timeout=15)
-            if res.status_code != 200:
-                break
-            data = res.json()
-            resp = data.get("response", [])
-            if not resp:
-                break
+AS_TEAMS = {57: 42, 86: 541, 521: 79, 66: 33, 81: 529, 65: 50, 78: 530, 524: 85}
+AS_LEAGUES = {"PL": 39, "PD": 140, "FL1": 61}
 
-            for entry in resp:
-                p_info = entry.get("player", {})
-                candidates = [
-                    normalize_text(p_info.get("name", "")),
-                    normalize_text(p_info.get("firstname", "")),
-                    normalize_text(p_info.get("lastname", "")),
-                    normalize_text(f"{p_info.get('firstname', '')} {p_info.get('lastname', '')}"),
-                ]
-                matched = any(
-                    t and any(t == c or t in c for c in candidates if c)
-                    for t in norm_targets
-                )
-                if matched:
-                    found, total = extract_league_assists_from_entry(entry, league_id)
-                    if found:
-                        return True, total
 
-            paging = data.get("paging", {})
-            if paging.get("current", page) >= paging.get("total", page):
-                break
-            page += 1
-            time.sleep(0.3)
-        except Exception as e:
-            print(f"[AS Team Squad {team_id} p.{page}] 오류:", e)
+def backup(code, team, token, birth):
+    """Look up a missing scorer by squad, name and birthday, never by a guessed ID."""
+    import time
+    league, club = AS_LEAGUES[code], AS_TEAMS[team]
+    for page in range(1, 4):
+        time.sleep(6.3)
+        url = (f"https://v3.football.api-sports.io/players?team={club}"
+               f"&league={league}&season={SEASON}&page={page}")
+        req = Request(url, headers={"x-apisports-key": os.environ["APIFOOTBALL_KEY"]})
+        with urlopen(req, timeout=15) as response:
+            feed = json.load(response)
+        if feed.get("errors"):
+            raise ValueError("API-Football unavailable")
+        for item in feed["response"]:
+            player = item["player"]
+            names = " ".join(player.get(k) or "" for k in ("name", "firstname", "lastname"))
+            if player["birth"]["date"] != birth or token not in normalize_text(names).split():
+                continue
+            stats = only(r for r in item["statistics"] if r["league"]["id"] == league
+                         and r["league"]["season"] == SEASON and r["team"]["id"] == club)
+            return number(stats["goals"]["assists"])
+        if page >= feed["paging"]["total"]:
             break
-    return False, 0
+    raise ValueError("no confirmed assist count")
 
 
-def main():
-    if not FD_API_KEY:
-        raise RuntimeError("FOOTBALL_DATA_API_KEY 환경변수가 설정되지 않았습니다.")
-    if not APISPORTS_KEY:
-        raise RuntimeError("APIFOOTBALL_KEY 환경변수가 설정되지 않았습니다.")
-
-    kst = datetime.timezone(datetime.timedelta(hours=9))
-    now = datetime.datetime.now(kst)
-    season = get_current_season()
-    data_date = now.strftime("%Y-%m-%d")
-    last_updated = now.strftime("%Y-%m-%d %H:%M KST")
-
-    existing_map = load_existing_players()
-
-    fd_standings = {}
-    fd_matches = {}
-    for code in FD_LEAGUE_CODES:
-        fd_standings.update(fetch_fd_standings(code))
-        time.sleep(0.5)
-        fd_matches.update(fetch_fd_upcoming_matches(code))
-        time.sleep(0.5)
-
-    result_players = []
-    for p in PLAYERS_CONFIG:
-        prev_player = existing_map.get(p["name"], {})
-
-        if p["fd_team_id"] in fd_standings:
-            pts = fd_standings[p["fd_team_id"]]
-        else:
-            pts = prev_player.get("pts", 0)
-
-        ok, ast_val = fetch_assists_by_player_id(p["as_player_id"], p["as_league_id"], season)
-        if not ok:
-            time.sleep(0.3)
-            ok, ast_val = fetch_assists_by_team_name(
-                p["as_team_id"], p["as_league_id"], season, p.get("search_names", [])
-            )
-
-        prev_ast = prev_player.get("assists", 0)
-        final_ast = max(ast_val, prev_ast) if ok else prev_ast
-        time.sleep(0.3)
-
-        next_match = fd_matches.get(p["fd_team_id"])
-        if not next_match:
-            next_match = prev_player.get("nextMatch") or {
-                "matchDate": "일정 없음",
-                "homeTeam": "-",
-                "awayTeam": "-",
-                "matchSummary": "예정된 리그 경기 없음",
-            }
-
-        result_players.append({
-            "participant": p["participant"],
-            "name": p["name"],
-            "team": p["team_name"],
-            "league": p["league_name"],
-            "pts": pts,
-            "assists": final_ast,
-            "nextMatch": next_match,
-        })
-
-    output_data = {
-        "metadata": {
-            "dataDate": data_date,
-            "lastUpdated": last_updated,
-        },
-        "players": result_players,
-    }
-
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output_data, f, ensure_ascii=False, indent=2)
-
-    print(f"data.json 하이브리드 업데이트 완료 ({season} 시즌 기준)")
+def refresh(data, now, get=fetch, fallback=None):
+    players = data["players"]
+    if (data["metadata"]["season"] != SEASON or len(players) != 9
+            or {p["name"] for p in players} != set(ROSTER) | set(EXCLUDED)):
+        raise ValueError("unexpected season or roster")
+    errors = []
+    successes = 0
+    stamp = now.strftime("%Y-%m-%d %H:%M KST")
+    for league, code in LEAGUES.items():
+        def read(path, key):
+            try:
+                return get(code, path)[key]
+            except Exception as exc:
+                errors.append(f"{code} {key}: {exc}")
+                return []
+        standings = read("standings", "standings")
+        scorers = read("scorers?limit=500", "scorers")
+        matches = read("matches?status=SCHEDULED,TIMED", "matches")
+        for p in players:
+            if p["league"] != league:
+                continue
+            name = p["name"]
+            if name in EXCLUDED:
+                p.update(team=EXCLUDED[name], pts=0, assists=0, nextMatch=None, status="excluded")
+                continue
+            team, token, birth = ROSTER[name]
+            try:
+                p["nextMatch"] = fixture(matches, team, now)
+            except Exception as exc:
+                errors.append(f"{name} schedule: {exc}")
+                p["nextMatch"] = None
+            try:
+                table = only(s for s in standings if s["type"] == "TOTAL")["table"]
+                row = only(r for r in table if r["team"]["id"] == team)
+                played, pts = number(row["playedGames"]), number(row["points"])
+                if played < p["played"]:
+                    raise ValueError("older standings")
+                source = "football-data.org"
+                try:
+                    ast = assist(scorers, team, token, birth)
+                except (ValueError, KeyError, TypeError):
+                    if not fallback:
+                        raise
+                    ast = fallback(code, team, token, birth)
+                    source = "API-Football"
+                # Preserve manually checked league figures until another game is played.
+                if p.get("reviewed", False) and played == p["played"] and ast != p["assists"]:
+                    raise ValueError("conflict with reviewed assists")
+                if played > p["played"]:
+                    p.pop("reviewed", None)
+                p.update(played=played, pts=pts, assists=ast, status="ok", checked=stamp, source=source)
+                successes += 1
+            except Exception as exc:
+                errors.append(f"{name}: {exc}")
+                p["status"] = "stale"
+    meta = data["metadata"]
+    meta.update(attempt=stamp, pending=8-successes, warnings=len(errors))
+    if successes == 8:
+        meta.update(dataDate=stamp[:10], lastUpdated=stamp, manual=False)
+    return errors
 
 
 if __name__ == "__main__":
-    main()
+    if not os.getenv("FOOTBALL_DATA_API_KEY"):
+        raise SystemExit("Missing FOOTBALL_DATA_API_KEY")
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    fallback = backup if os.getenv("APIFOOTBALL_KEY") else None
+    for error in refresh(data, datetime.now(KST), fallback=fallback):
+        print("::warning::" + error)
+    temp = DATA.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    temp.replace(DATA)
