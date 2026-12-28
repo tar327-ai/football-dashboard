@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-27",
-    "lastUpdated": "2026-12-27 15:44 KST"
+    "dataDate": "2026-12-28",
+    "lastUpdated": "2026-12-28 09:37 KST"
   },
   "players": [
     {
@@ -9,13 +9,13 @@
       "name": "부카요 사카",
       "team": "아스널",
       "league": "EPL",
-      "pts": 37,
+      "pts": 38,
       "assists": 0,
       "nextMatch": {
-        "matchDate": "12/28 04:00 KST",
-        "homeTeam": "Crystal Palace",
+        "matchDate": "12/31 04:30 KST",
+        "homeTeam": "Fulham",
         "awayTeam": "아스널",
-        "matchSummary": "Crystal Palace vs 아스널"
+        "matchSummary": "Fulham vs 아스널"
       }
     },
     {
@@ -51,13 +51,13 @@
       "name": "브루노 페르난데스",
       "team": "맨체스터 유나이티드",
       "league": "EPL",
-      "pts": 11,
+      "pts": 14,
       "assists": 2,
       "nextMatch": {
-        "matchDate": "12/28 01:30 KST",
+        "matchDate": "12/31 04:30 KST",
         "homeTeam": "맨체스터 유나이티드",
-        "awayTeam": "Nottingham Forest",
-        "matchSummary": "맨체스터 유나이티드 vs Nottingham Forest"
+        "awayTeam": "Sunderland AFC",
+        "matchSummary": "맨체스터 유나이티드 vs Sunderland AFC"
       }
     },
     {
