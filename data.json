@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "dataDate": "2026-12-28",
-    "lastUpdated": "2026-12-28 · 기록 대조",
+    "dataDate": "2026-12-29",
+    "lastUpdated": "2026-12-29 13:23 KST",
     "season": 2026,
     "manual": true,
     "attempt": "2026-12-29 12:28 KST",
-    "pending": 2,
-    "warnings": 2
+    "pending": 0,
+    "warnings": 0
   },
   "players": [
     {
@@ -23,9 +23,21 @@
         "awayTeam": "아스널",
         "matchSummary": "풀럼 vs 아스널"
       },
-      "status": "stale",
+      "status": "reviewed",
       "reviewed": true,
-      "played": 17
+      "played": 17,
+      "checked": "2026-12-29 13:23 KST",
+      "source": "https://www.thestatsapi.com/football/players/bukayo-saka",
+      "assistReview": {
+        "team": 57,
+        "league": "PL",
+        "season": 2026,
+        "played": 17,
+        "pts": 38,
+        "assists": 0,
+        "source": "https://www.thestatsapi.com/football/players/bukayo-saka",
+        "checked": "2026-12-29 13:23 KST"
+      }
     },
     {
       "participant": "햆",
@@ -61,9 +73,21 @@
         "awayTeam": "스트라스부르",
         "matchSummary": "릴 vs 스트라스부르"
       },
-      "status": "stale",
+      "status": "reviewed",
       "reviewed": true,
-      "played": 14
+      "played": 14,
+      "checked": "2026-12-29 13:23 KST",
+      "source": "https://www.rotowire.com/soccer/headlines/hakon-haraldsson-news-regular-starter-limited-league-returns-555209",
+      "assistReview": {
+        "team": 521,
+        "league": "FL1",
+        "season": 2026,
+        "played": 14,
+        "pts": 22,
+        "assists": 0,
+        "source": "https://www.rotowire.com/soccer/headlines/hakon-haraldsson-news-regular-starter-limited-league-returns-555209",
+        "checked": "2026-12-29 13:23 KST"
+      }
     },
     {
       "participant": "갮",

@@ -82,3 +82,24 @@ class TestLeague(unittest.TestCase):
             return self.feed(code,path)
         self.assertFalse(refresh(self.data,self.now,missing,lambda *args: 7))
         self.assertEqual(self.players[0]["source"],"API-Football")
+
+    def test_verified_zero_only_for_same_table_record(self):
+        p = self.players[0]
+        proof = dict(team=57, league="PL", season=2026, played=11, pts=23,
+                     assists=0, source="checked source", checked="original")
+        p.update(assistReview=proof, played=11, pts=23, assists=0)
+        def feed(code, path):
+            result = self.feed(code, path)
+            if path.startswith("scorers"):
+                result["scorers"][0]["assists"] = None
+            return result
+        self.assertFalse(refresh(self.data,self.now,feed))
+        self.assertEqual((p["status"],p["checked"]),("reviewed","original"))
+        self.assertEqual(self.data["metadata"]["lastUpdated"],"old")
+        for field, value in (("played",10),("pts",20),("team",66),("season",2025)):
+            p["assistReview"] = {**proof,field:value}
+            self.assertTrue(refresh(self.data,self.now,feed))
+            self.assertEqual(p["status"],"stale")
+        p["assistReview"] = proof
+        self.assertTrue(refresh(self.data,self.now,lambda *args: {}))
+        self.assertEqual(p["status"],"stale")

@@ -186,6 +186,7 @@ def refresh(data, now, get=fetch, fallback=None):
         raise ValueError("unexpected season or roster")
     errors = []
     successes = 0
+    reused = 0
     stamp = now.strftime("%Y-%m-%d %H:%M KST")
     for league, code in LEAGUES.items():
         def read(path, key):
@@ -223,6 +224,19 @@ def refresh(data, now, get=fetch, fallback=None):
                     try:
                         ast = assist(scorers, team, token, birth)
                     except (ValueError, KeyError, TypeError):
+                        # Only reuse an independently verified record for the same
+                        # club, league, games and points. Never infer zero from absence.
+                        proof = p.get("assistReview", {})
+                        if (scorers and proof.get("season") == SEASON
+                                and proof.get("team") == team and proof.get("league") == code
+                                and proof.get("played") == played == p["played"]
+                                and proof.get("pts") == pts == p["pts"]
+                                and proof.get("assists") == number(p["assists"])
+                                and proof.get("checked")):
+                            p.update(status="reviewed", checked=proof["checked"], source=proof["source"])
+                            successes += 1
+                            reused += 1
+                            continue
                         if not fallback:
                             raise
                         ast = fallback(code, team, token, birth)
@@ -239,7 +253,7 @@ def refresh(data, now, get=fetch, fallback=None):
                 p["status"] = "stale"
     meta = data["metadata"]
     meta.update(attempt=stamp, pending=len(players)-successes, warnings=len(errors))
-    if successes == len(players):
+    if successes == len(players) and not reused:
         meta.update(dataDate=stamp[:10], lastUpdated=stamp, manual=False)
     return errors
 
