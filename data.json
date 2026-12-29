@@ -4,7 +4,7 @@
     "lastUpdated": "2026-12-28 · 기록 대조",
     "season": 2026,
     "manual": true,
-    "attempt": "2026-12-28 16:35 KST",
+    "attempt": "2026-12-29 12:28 KST",
     "pending": 2,
     "warnings": 2
   },
@@ -44,7 +44,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "football-data.org"
     },
     {
@@ -82,7 +82,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 17,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "football-data.org"
     },
     {
@@ -102,7 +102,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "football-data.org"
     },
     {
@@ -122,7 +122,7 @@
       "status": "ok",
       "played": 14,
       "assistsAtTransfer": 0,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "transfer-record"
     },
     {
@@ -142,7 +142,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 17,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "football-data.org"
     },
     {
@@ -162,7 +162,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "football-data.org"
     },
     {
@@ -182,7 +182,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 14,
-      "checked": "2026-12-28 16:35 KST",
+      "checked": "2026-12-29 12:28 KST",
       "source": "football-data.org"
     }
   ]
