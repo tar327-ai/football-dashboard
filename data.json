@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "dataDate": "2026-12-29",
-    "lastUpdated": "2026-12-29 13:23 KST",
+    "dataDate": "2026-12-31",
+    "lastUpdated": "2026-12-31 10:01 KST",
     "season": 2026,
     "manual": true,
     "attempt": "2026-12-30 16:29 KST",
@@ -14,29 +14,29 @@
       "name": "부카요 사카",
       "team": "아스널",
       "league": "EPL",
-      "pts": 38,
+      "pts": 41,
       "assists": 0,
       "nextMatch": {
-        "kickoff": "2026-12-31T04:30:00+09:00",
-        "matchDate": "12/31 04:30 KST",
-        "homeTeam": "풀럼",
-        "awayTeam": "아스널",
-        "matchSummary": "풀럼 vs 아스널"
+        "kickoff": "2027-01-03T00:00:00+09:00",
+        "matchDate": "01/03 00:00 KST",
+        "homeTeam": "아스널",
+        "awayTeam": "입스위치 타운",
+        "matchSummary": "아스널 vs 입스위치 타운"
       },
       "status": "reviewed",
       "reviewed": true,
-      "played": 17,
-      "checked": "2026-12-29 13:23 KST",
-      "source": "https://www.thestatsapi.com/football/players/bukayo-saka",
+      "played": 18,
+      "checked": "2026-12-31 10:01 KST",
+      "source": "https://www.the-independent.com/sport/football/bukayo-saka-arsenal-team-news-fulham-b3110300.html",
       "assistReview": {
         "team": 57,
         "league": "PL",
         "season": 2026,
-        "played": 17,
-        "pts": 38,
+        "played": 18,
+        "pts": 41,
         "assists": 0,
-        "source": "https://www.thestatsapi.com/football/players/bukayo-saka",
-        "checked": "2026-12-29 13:23 KST"
+        "source": "https://www.the-independent.com/sport/football/bukayo-saka-arsenal-team-news-fulham-b3110300.html",
+        "checked": "2026-12-31 10:01 KST"
       }
     },
     {
@@ -94,20 +94,20 @@
       "name": "브루노 페르난데스",
       "team": "맨체스터 유나이티드",
       "league": "EPL",
-      "pts": 14,
+      "pts": 17,
       "assists": 5,
       "nextMatch": {
-        "kickoff": "2026-12-31T04:30:00+09:00",
-        "matchDate": "12/31 04:30 KST",
-        "homeTeam": "맨체스터 유나이티드",
-        "awayTeam": "선덜랜드",
-        "matchSummary": "맨체스터 유나이티드 vs 선덜랜드"
+        "kickoff": "2027-01-02T21:30:00+09:00",
+        "matchDate": "01/02 21:30 KST",
+        "homeTeam": "브라이튼",
+        "awayTeam": "맨체스터 유나이티드",
+        "matchSummary": "브라이튼 vs 맨체스터 유나이티드"
       },
-      "status": "ok",
+      "status": "reviewed",
       "reviewed": true,
-      "played": 17,
-      "checked": "2026-12-30 16:29 KST",
-      "source": "football-data.org"
+      "played": 18,
+      "checked": "2026-12-31 10:01 KST",
+      "source": "https://www.statmuse.com/fc/ask/assists-bruno-fernandes"
     },
     {
       "participant": "갮",

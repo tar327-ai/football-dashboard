@@ -86,14 +86,15 @@ async function refresh(){
       const response=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)})
       if(!response.ok)throw Error()
       const data=await response.json(),m=data.metadata
-      const stamp=Date.parse(m.attempt?m.attempt.slice(0,16).replace(' ','T')+':00+09:00':m.dataDate+'T00:00:00+09:00')
+      const kst=value=>/^\d{4}-\d{2}-\d{2} \d{2}:\d{2} KST$/.test(value)?Date.parse(value.slice(0,16).replace(' ','T')+':00+09:00'):0
+      const stamp=Math.max(kst(m.attempt),kst(m.lastUpdated),Date.parse(m.dataDate+'T00:00:00+09:00'))
       if(!Number.isFinite(stamp)||stamp<latest)throw Error()
       return {m,stamp,rows:normalize(data)}
     }))
     const {m,stamp,rows}=results.filter(r=>r.status==='fulfilled').map(r=>r.value).sort((a,b)=>b.stamp-a.stamp)[0]
     latest=stamp;players=rows;render()
     const warning=m.pending?m.pending+'명 이전 기록 유지':m.warnings?'일부 조회 오류':''
-    $('#state').textContent='전체 기록 확인 '+m.lastUpdated+(m.attempt&&m.attempt!==m.lastUpdated?'　/　최근 시도 '+m.attempt:'')+(warning?'　⚠ '+warning:'')+(Date.now()-stamp>36*3600000?'　⚠ 갱신 지연':'')+(urls.length>1&&results[1].status==='rejected'?'　· 저장소 최신본 확인 실패':'')
+    $('#state').textContent='전체 기록 확인 '+m.lastUpdated+(m.attempt&&m.attempt>m.lastUpdated?'　/　최근 자동 수집 '+m.attempt:'')+(warning?'　⚠ '+warning:'')+(Date.now()-stamp>36*3600000?'　⚠ 갱신 지연':'')+(urls.length>1&&results[1].status==='rejected'?'　· 저장소 최신본 확인 실패':'')
   }catch{
     $('#state').textContent=players.length?'갱신 실패 · 직전 화면을 유지합니다.':'기록을 불러오지 못했습니다. 새로고침을 눌러 주세요.'
   }finally{button.disabled=false}
