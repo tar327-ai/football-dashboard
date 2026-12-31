@@ -4,7 +4,7 @@
     "lastUpdated": "2026-12-31 10:01 KST",
     "season": 2026,
     "manual": true,
-    "attempt": "2026-12-30 16:29 KST",
+    "attempt": "2026-12-31 10:30 KST",
     "pending": 0,
     "warnings": 0
   },
@@ -20,8 +20,8 @@
         "kickoff": "2027-01-03T00:00:00+09:00",
         "matchDate": "01/03 00:00 KST",
         "homeTeam": "아스널",
-        "awayTeam": "입스위치 타운",
-        "matchSummary": "아스널 vs 입스위치 타운"
+        "awayTeam": "Ipswich Town",
+        "matchSummary": "아스널 vs Ipswich Town"
       },
       "status": "reviewed",
       "reviewed": true,
@@ -56,7 +56,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-30 16:29 KST",
+      "checked": "2026-12-31 10:30 KST",
       "source": "football-data.org"
     },
     {
@@ -103,11 +103,11 @@
         "awayTeam": "맨체스터 유나이티드",
         "matchSummary": "브라이튼 vs 맨체스터 유나이티드"
       },
-      "status": "reviewed",
+      "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-31 10:01 KST",
-      "source": "https://www.statmuse.com/fc/ask/assists-bruno-fernandes"
+      "checked": "2026-12-31 10:30 KST",
+      "source": "football-data.org"
     },
     {
       "participant": "갮",
@@ -126,7 +126,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-30 16:29 KST",
+      "checked": "2026-12-31 10:30 KST",
       "source": "football-data.org"
     },
     {
@@ -146,7 +146,7 @@
       "status": "ok",
       "played": 14,
       "assistsAtTransfer": 0,
-      "checked": "2026-12-30 16:29 KST",
+      "checked": "2026-12-31 10:30 KST",
       "source": "transfer-record"
     },
     {
@@ -165,7 +165,7 @@
       },
       "status": "ok",
       "played": 18,
-      "checked": "2026-12-30 16:29 KST",
+      "checked": "2026-12-31 10:30 KST",
       "source": "football-data.org"
     },
     {
@@ -185,7 +185,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-30 16:29 KST",
+      "checked": "2026-12-31 10:30 KST",
       "source": "football-data.org"
     },
     {
@@ -205,7 +205,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 14,
-      "checked": "2026-12-30 16:29 KST",
+      "checked": "2026-12-31 10:30 KST",
       "source": "football-data.org"
     }
   ]
