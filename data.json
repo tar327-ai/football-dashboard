@@ -4,7 +4,7 @@
     "lastUpdated": "2026-12-31 10:01 KST",
     "season": 2026,
     "manual": true,
-    "attempt": "2026-12-31 16:33 KST",
+    "attempt": "2027-01-01 10:47 KST",
     "pending": 0,
     "warnings": 0
   },
@@ -56,7 +56,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "football-data.org"
     },
     {
@@ -106,7 +106,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "football-data.org"
     },
     {
@@ -126,7 +126,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "football-data.org"
     },
     {
@@ -146,7 +146,7 @@
       "status": "ok",
       "played": 14,
       "assistsAtTransfer": 0,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "transfer-record"
     },
     {
@@ -165,7 +165,7 @@
       },
       "status": "ok",
       "played": 18,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "football-data.org"
     },
     {
@@ -185,7 +185,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 18,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "football-data.org"
     },
     {
@@ -205,7 +205,7 @@
       "status": "ok",
       "reviewed": true,
       "played": 14,
-      "checked": "2026-12-31 16:33 KST",
+      "checked": "2027-01-01 10:47 KST",
       "source": "football-data.org"
     }
   ]
